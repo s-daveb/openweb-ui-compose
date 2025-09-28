@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:ollama
+    ports:
+      - "8666:8080"
+    environment:
+      OLLAMA_BASE_URL: "http://${OLLAMA_HOST:-localhost:11434}"
+      WEBUI_URL: "http://localhost:8666/chat"
+    volumes:
+      - ./app-data:/app/backend/data
+      - ./user-data:/user-data
+    depends_on:
+      - mcp
+    restart: always
+
+  mcp:
+    build: ./mcp
+    image: openwebui-mcp:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./mcp-data:/app/mcp-data
+    restart: always
