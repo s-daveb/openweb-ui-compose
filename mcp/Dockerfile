@@ -1,13 +1,15 @@
 FROM python:3.11-slim
-WORKDIR /app
 
-# Copy in your MCP module code from build context
-COPY ./mcp-data /app/mcp-data
-RUN pip install ./qdfs 
+EXPOSE 800
 
-# Optionally install mcpo
+VOLUME /app/mcp-data
+VOLUME /app/user-data
+
 RUN pip install mcpo
 
-# Default entrypoint / CMD: use the same command you specify in “command:” above,
-# or you can embed it as default here.
-ENTRYPOINT ["/bin/sh"]
+RUN apt-get update && \
+    apt-get install -y procps net-tools
+
+WORKDIR /app
+
+ENTRYPOINT ["/bin/sh", "-c"]

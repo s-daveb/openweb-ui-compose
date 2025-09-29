@@ -10,16 +10,21 @@ services:
       WEBUI_URL: "http://localhost:8666/chat"
     volumes:
       - ./app-data:/app/backend/data
-      - ./user-data:/user-data
+      - ./user-data:/app/user-data
     depends_on:
-      - mcp
+      - mcp-fs
     restart: always
 
-  mcp:
+  mcp-fs:
     build: ./mcp
     image: openwebui-mcp:latest
     ports:
       - "8000:8000"
     volumes:
+      - ./apt-cache:/var/lib/apt/lists
       - ./mcp-data:/app/mcp-data
+      - ./user-data:/app/user-data
+      - /Users/sdavid/Developer:/app/user-data/repos
     restart: always
+    command: ["/app/mcp-data/scripts/qdfs.sh" ]
+    tty: true
