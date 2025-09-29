@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quick-fs-mcp"
+version = "0.1.2"
+description = "Quick-and-dirty FastMCP filesystem server (stdio)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["fastmcp>=2.0"]
+
+[project.scripts]
+qdfs = "qdfs.server:main"
+
+# Tell Hatchling exactly which package(s) to include in the wheel
+[tool.hatch.build.targets.wheel]
+packages = ["qdfs"]
+
+# Optional but nice: ensure sdist includes your files too
+[tool.hatch.build.targets.sdist]
+include = ["qdfs", "pyproject.toml", "README.md", "server.py"]
